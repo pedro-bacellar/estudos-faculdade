@@ -5,8 +5,6 @@
 `listing.` → list all predicates  
 `listing(name/2).` → list specific predicate (arity 2)
 
----
-
 ## facts
 
 ### basic syntax
@@ -18,8 +16,6 @@ examples:
 `parent(albert, bob).`  
 `likes(alice, pizza).`
 
----
-
 ## rules
 
 ### simple rule
@@ -30,8 +26,6 @@ examples:
 
 `happy(X) :- parent(X, bob), dances(X).`
 
----
-
 ## queries
 
 ### finding grandchildren
@@ -41,14 +35,12 @@ examples:
 - `X` = child of albert  
 - `Y` = grandchild of albert
 
----
 
 ## variables
 
 `_` → anonymous variable (ignore value)  
 `X` → normal variable
 
----
 
 ## arithmetic operators
 
@@ -58,7 +50,6 @@ examples:
 `\+` → negation (not)  
 `;` → or operator
 
----
 
 ## arithmetic operations
 
@@ -70,7 +61,6 @@ examples:
 `X is floor(10.56).` → floor (10)  
 `X is ceiling(10.56).` → ceiling (11)
 
----
 
 ## generators and utilities
 
@@ -79,14 +69,12 @@ examples:
 `succ(2, X).` → successor (X = 3)  
 `R is X mod Y.` → modulo
 
----
 
 ## debugging
 
 `trace.` → enable step-by-step debug  
 `notrace.` → disable debug
 
----
 
 ## lists
 
@@ -98,7 +86,6 @@ examples:
 `[X1,X2,X3,X4|T] = [1,b,c,d].` → `X1=1`, `X2=b`, `X3=c`, `X4=d`  
 `[_,X2,_,_|T] = [a,b,c,d].` → `X2=b`, `T=[]`
 
----
 
 ## list operations
 
@@ -107,7 +94,6 @@ examples:
 `reverse([1,2,3,4,5], X).` → `X = [5,4,3,2,1]`  
 `append([1,2], [3,4], X).` → `X = [1,2,3,4]`
 
----
 
 ## strings and atoms
 
