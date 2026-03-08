@@ -59,3 +59,9 @@ write_list([]).
 write_list([Head|Tail]) :-
     write(Head), nl,
     write_list(Tail).
+
+sum_list([], 0).
+
+sum_list([H|T], S) :-
+    sum_list(T, ST),
+    S is H + ST.

@@ -6,6 +6,8 @@ male(carl).
 male(charlie).
 male(dan).
 male(edward).
+male(lucas).
+male(will).
 
 female(alice).
 female(betsy).
@@ -28,8 +30,34 @@ parent(alice, betsy).
 parent(alice, bill).
 parent(bob, carl).
 parent(bob, charlie).
+parent(carl, will).
+parent(charlie, lucas).
 
 % ===== RULES =====
+
+uncle(X, Y) :-
+    male(X),
+    parent(Z, Y),
+    parent(H, X),
+    parent(H, Z),
+    X \= Z.
+
+ancestor_male(X, Y) :-
+    male(X),
+    parent(X, Y).
+
+ancestor_male(X, Y) :-
+    male(X),
+    parent(X, Z),
+    ancestor_male(Z, Y).
+
+descendant(X, Y) :-
+    parent(Y, X).
+
+descendant(X, Y) :-
+    parent(Y, Z),
+    descendant(X, Z).
+
 runs(albert) :-
     happy(albert).
 
@@ -56,9 +84,10 @@ get_grandparent(X) :-
     format('~w is grandparent of ~w~n', [Z, X]).
 
 brother(X, Y) :-
-    male(X),
+    male(Y),
+    parent(Z, Y),
     parent(Z, X),
-    parent(Z, Y).
+    X \= Y.
 
 related(X, Y) :-
     parent(X, Y).
@@ -66,6 +95,21 @@ related(X, Y) :-
 related(X, Y) :-
     parent(X, Z),
     related(Z, Y).
+
+sibling(X, Y) :-
+    parent(Z, X),
+    parent(Z, Y),
+    X \= Y.
+
+aunt(X, Y) :-
+    female(X),
+    sibling(X, Z),
+    parent(Z, Y).
+
+cousin(X, Y) :-
+    parent(H, X),
+    parent(Z, Y),
+    sibling(H, Z).
 
 % ===== GRADES =====
 what_grade(5) :-
